@@ -2,9 +2,9 @@
 
 Arquitectura cloud en **AWS** basada en microservicios (Node.js + Express), contenedores Docker multi-stage sin usuario root, Amazon EKS, Amazon RDS PostgreSQL privado, S3 + CloudFront (OAC), AWS Secrets Manager, Terraform con estado remoto en S3, CI/CD con GitHub Actions (OIDC) y monitoreo con CloudWatch + SNS.
 
-- **Video de demostración (6 a 8 min):** `[Enlace a YouTube no listado o Google Drive aquí]`
+- **Video de demostración (6 a 8 min):** https://youtu.be/EMp6cCv_izU?si=sjnuXDwJ6hTY3gMz
 - **Caso de negocio:** [docs/caso.md](docs/caso.md)
-- **Diagrama de arquitectura:** [docs/arquitectura.drawio](docs/arquitectura.drawio) / `docs/arquitectura.png`
+- **Informe de la actividad realizada:** [docs/arquitectura.drawio](docs/informe.md)
 - **ADRs:** [docs/adr/](docs/adr/)
 - **Registro de créditos y costos:** [docs/costos.md](docs/costos.md)
 
