@@ -38,7 +38,7 @@
 
 ## 2. Diagrama de Arquitectura y Tabla de Componentes
 
-![alt text](Arquitectura.drawio.png)
+<img width="1213" height="832" alt="Arquitectura drawio" src="https://github.com/user-attachments/assets/ec86265f-295b-45e0-abaa-56c45ac9cbf0" />
 
 ### Tabla de componentes
 
@@ -62,46 +62,53 @@
 
 ### Fase 1 · Caso y diseño
 - **Comentario en Classroom:**
-![alt text](<Captura de pantalla 2026-12-04 221634.png>)
+<img width="957" height="72" alt="Captura de pantalla 2026-12-04 221634" src="https://github.com/user-attachments/assets/7d686639-e3c4-4cd1-af16-c5add5f0b9d1" />
 
 ### Fase 2 · Microservicios y Docker (Local)
 - **Contenedores en ejecución (`docker compose ps`):**
-![alt text](<Captura de pantalla 2026-12-04 182533.png>)
+<img width="1508" height="301" alt="Captura de pantalla 2026-12-04 182533" src="https://github.com/user-attachments/assets/6fab15e4-e423-4f8b-9edd-1b04915dc10d" />
+
 - **Caso de uso funcionando en local (`http://localhost:8080`):**
-![alt text](<Captura de pantalla 2026-12-04 182611.png>)
+<img width="1592" height="967" alt="Captura de pantalla 2026-12-04 182611" src="https://github.com/user-attachments/assets/5f7217cb-eb90-4781-b57d-1aef34a8867b" />
 
 ### Fase 3 · Infraestructura con Terraform
 - **Salida de `terraform apply`:**
-![alt text](<Captura de pantalla 2026-12-04 182930.png>)
+<img width="876" height="671" alt="Captura de pantalla 2026-12-04 193748" src="https://github.com/user-attachments/assets/b9e1a656-bd3a-4b04-b144-8c17ab20d47d" />
+
 
 - **Recursos creados en la consola de AWS (VPC, EKS, ECR):**
-![alt text](<Captura de pantalla 2026-12-04 222234.png>)
-![alt text](<Captura de pantalla 2026-12-04 222453.png>)
-![alt text](<Captura de pantalla 2026-12-04 222547.png>)
+<img width="1917" height="863" alt="Captura de pantalla 2026-12-04 222547" src="https://github.com/user-attachments/assets/a5692653-c46a-4d17-8f29-bae1f01ce24c" />
+
+<img width="1916" height="860" alt="Captura de pantalla 2026-12-04 222234" src="https://github.com/user-attachments/assets/67e71e35-3c82-4b97-ad7b-faba1be44db6" />
+
+<img width="1917" height="595" alt="Captura de pantalla 2026-12-04 222453" src="https://github.com/user-attachments/assets/df4a6054-fa6e-4dbb-be43-4a090f7dce03" />
 
 - **Amazon RDS privado (`Publicly accessible: No`):**
-![alt text](<Captura de pantalla 2026-12-04 222331.png>)
+<img width="1916" height="847" alt="Captura de pantalla 2026-12-04 222331" src="https://github.com/user-attachments/assets/ccb0bda0-92f6-4b4e-b256-8ce2c0b9a245" />
+
 
 ### Fase 4 · Despliegue en EKS
 - **Estado del clúster (`kubectl get all -n el-paraiso` y `kubectl get externalsecret -n el-paraiso`):**
-![alt text](<Captura de pantalla 2026-12-04 194845.png>)
+<img width="1390" height="648" alt="Captura de pantalla 2026-12-04 194845" src="https://github.com/user-attachments/assets/be8c3171-f5ed-4c65-bdb9-4031b766d2f4" />
+
 - **Casos de uso funcionando en AWS (URL del ALB):**
-![alt text](<Captura de pantalla 2026-12-04 223020.png>)
-![alt text](<Captura de pantalla 2026-12-04 223048.png>)
+<img width="1917" height="962" alt="Captura de pantalla 2026-12-04 223020" src="https://github.com/user-attachments/assets/913e7da1-1dc0-4db1-8f78-6a321daa19bb" />
+
+<img width="1917" height="950" alt="Captura de pantalla 2026-12-04 223048" src="https://github.com/user-attachments/assets/8fd246bb-c950-417a-878b-82c3c012ce7e" />
 
 ### Fase 5 · CI/CD con GitHub Actions
 - **Ejecución exitosa del workflow en GitHub Actions:**
-![alt text](<Captura de pantalla 2026-12-04 223400.png>)
+<img width="1902" height="700" alt="Captura de pantalla 2026-12-04 223400" src="https://github.com/user-attachments/assets/1882df89-b9cf-4a71-a140-361bc6c603c3" />
 
 ### Fase 6 · Monitoreo, carga, costo y limpieza
 - **Correo de alarma de CloudWatch vía SNS:**
-![alt text](<Captura de pantalla 2026-12-04 204917.png>)
+<img width="1917" height="861" alt="Captura de pantalla 2026-12-04 204917" src="https://github.com/user-attachments/assets/d7bf608f-66f5-4da1-a380-e33d2e528b36" />
 
 - **Prueba de carga del HPA (`kubectl get hpa -n el-paraiso -w`):**
-![alt text](<Captura de pantalla 2026-12-04 204224.png>)
+<img width="957" height="665" alt="Captura de pantalla 2026-12-04 204224" src="https://github.com/user-attachments/assets/4fe6bf6c-5b7a-4612-9344-ff06289c5b94" />
 
 - **Destrucción limpia (`terraform destroy` y consola vacía):**
-![alt text](<Captura de pantalla 2026-12-04 223549.png>)
+<img width="975" height="427" alt="Captura de pantalla 2026-12-04 223549" src="https://github.com/user-attachments/assets/61d3a89d-a23b-461b-b1e4-c8321c1ee809" />
 
 ---
 
