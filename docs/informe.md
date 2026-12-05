@@ -6,7 +6,7 @@
 **Estudiante:** Carolina Daria Ortiz Castillo  
 **Fecha:** 4 de diciembre de 2026  
 **Región AWS:** `us-east-1`  
-**Enlace al Video (6–8 min):** `[PEGAR ENLACE DE YOUTUBE NO LISTADO / GOOGLE DRIVE]`  
+**Enlace al Video (6–8 min):** https://youtu.be/EMp6cCv_izU?si=sjnuXDwJ6hTY3gMz
 
 ---
 
