@@ -1,0 +1,42 @@
+﻿apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: el-paraiso-ingress
+  namespace: el-paraiso
+  annotations:
+    alb.ingress.kubernetes.io/scheme: internet-facing
+    alb.ingress.kubernetes.io/target-type: ip
+    alb.ingress.kubernetes.io/healthcheck-path: /
+spec:
+  ingressClassName: alb
+  rules:
+    - http:
+        paths:
+          - path: /api/clientes
+            pathType: Prefix
+            backend:
+              service:
+                name: clientes-service
+                port:
+                  number: 8001
+          - path: /api/catalogo
+            pathType: Prefix
+            backend:
+              service:
+                name: catalogo-service
+                port:
+                  number: 8002
+          - path: /api/reservas
+            pathType: Prefix
+            backend:
+              service:
+                name: reservas-service
+                port:
+                  number: 8003
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: frontend-service
+                port:
+                  number: 80

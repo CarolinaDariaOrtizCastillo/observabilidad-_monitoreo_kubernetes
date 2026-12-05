@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: el-paraiso-config
+  namespace: el-paraiso
+data:
+  DB_SSL: "true"
+  CLIENTES_SERVICE_URL: "http://clientes-service:8001"
+  CATALOGO_SERVICE_URL: "http://catalogo-service:8002"

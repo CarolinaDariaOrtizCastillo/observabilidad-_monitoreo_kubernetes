@@ -1,0 +1,17 @@
+# Terraform (NUNCA subir .tfstate ni terraform.tfvars con datos reales)
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+terraform.tfvars
+.terraform.lock.hcl
+
+# Node.js
+node_modules/
+npm-debug.log*
+
+# Entorno y credenciales
+.env
+.env.*
+*.pem
+*.key

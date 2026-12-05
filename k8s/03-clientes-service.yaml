@@ -1,0 +1,66 @@
+﻿apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: clientes-service
+  namespace: el-paraiso
+  labels:
+    app: clientes-service
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: clientes-service
+  template:
+    metadata:
+      labels:
+        app: clientes-service
+    spec:
+      containers:
+        - name: clientes-service
+          # Reemplazar 283348381487 por tu ID de cuenta AWS
+          image: 283348381487.dkr.ecr.us-east-1.amazonaws.com/el-paraiso/clientes-service:v1.0.0
+          ports:
+            - containerPort: 8001
+          env:
+            - name: PORT
+              value: "8001"
+            - name: DB_SCHEMA
+              value: "clientes"
+          envFrom:
+            - configMapRef:
+                name: el-paraiso-config
+            - secretRef:
+                name: rds-credentials
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "250m"
+              memory: "256Mi"
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8001
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8001
+            initialDelaySeconds: 15
+            periodSeconds: 20
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: clientes-service
+  namespace: el-paraiso
+spec:
+  type: ClusterIP
+  selector:
+    app: clientes-service
+  ports:
+    - port: 8001
+      targetPort: 8001
+

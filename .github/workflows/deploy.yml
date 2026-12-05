@@ -1,0 +1,52 @@
+﻿name: CI/CD El Paraiso - Build, Push ECR & Deploy EKS
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - "services/**"
+      - ".github/workflows/deploy.yml"
+  workflow_dispatch:
+
+env:
+  AWS_REGION: us-east-1
+  EKS_CLUSTER_NAME: el-paraiso-eks
+  K8S_NAMESPACE: el-paraiso
+
+jobs:
+  deploy:
+    name: Build, Push ECR y Despliegue en EKS
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout del repositorio
+        uses: actions/checkout@v4
+
+      - name: Autenticarse con AWS (Secrets temporales VocLabs)
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-session-token: ${{ secrets.AWS_SESSION_TOKEN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Login en Amazon ECR
+        id: login-ecr
+        uses: aws-actions/amazon-ecr-login@v2
+
+      - name: Build & Push de reservas-service a ECR
+        env:
+          ECR_REGISTRY: ${{ steps.login-ecr.outputs.registry }}
+          IMAGE_TAG: ${{ github.sha }}
+        run: |
+          docker build -t $ECR_REGISTRY/el-paraiso/reservas-service:$IMAGE_TAG ./services/reservas-service
+          docker push $ECR_REGISTRY/el-paraiso/reservas-service:$IMAGE_TAG
+
+      - name: Actualizar Deployment en Amazon EKS
+        env:
+          ECR_REGISTRY: ${{ steps.login-ecr.outputs.registry }}
+          IMAGE_TAG: ${{ github.sha }}
+        run: |
+          aws eks update-kubeconfig --region $AWS_REGION --name $EKS_CLUSTER_NAME
+          kubectl set image deployment/reservas-service reservas-service=$ECR_REGISTRY/el-paraiso/reservas-service:$IMAGE_TAG -n $K8S_NAMESPACE
+          kubectl rollout status deployment/reservas-service -n $K8S_NAMESPACE --timeout=120s

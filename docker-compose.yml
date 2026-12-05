@@ -1,0 +1,93 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: el-paraiso-postgres
+    environment:
+      POSTGRES_DB: elparaiso
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres_local_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d elparaiso"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  clientes-service:
+    build: ./services/clientes-service
+    container_name: el-paraiso-clientes
+    environment:
+      PORT: 8001
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: elparaiso
+      DB_USER: postgres
+      DB_PASSWORD: postgres_local_password
+      DB_SCHEMA: clientes
+      DB_SSL: "false"
+    ports:
+      - "8001:8001"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  catalogo-service:
+    build: ./services/catalogo-service
+    container_name: el-paraiso-catalogo
+    environment:
+      PORT: 8002
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: elparaiso
+      DB_USER: postgres
+      DB_PASSWORD: postgres_local_password
+      DB_SCHEMA: catalogo
+      DB_SSL: "false"
+    ports:
+      - "8002:8002"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  reservas-service:
+    build: ./services/reservas-service
+    container_name: el-paraiso-reservas
+    environment:
+      PORT: 8003
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: elparaiso
+      DB_USER: postgres
+      DB_PASSWORD: postgres_local_password
+      DB_SCHEMA: reservas
+      DB_SSL: "false"
+      CLIENTES_SERVICE_URL: http://clientes-service:8001
+      CATALOGO_SERVICE_URL: http://catalogo-service:8002
+    ports:
+      - "8003:8003"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      clientes-service:
+        condition: service_started
+      catalogo-service:
+        condition: service_started
+
+  frontend:
+    image: nginx:1.27-alpine
+    container_name: el-paraiso-frontend
+    ports:
+      - "8080:80"
+    volumes:
+      - ./frontend:/usr/share/nginx/html:ro
+      - ./frontend/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - clientes-service
+      - catalogo-service
+      - reservas-service
+
+volumes:
+  pgdata:

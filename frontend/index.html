@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>El Paraíso — Catering & Organización de Eventos</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <div class="badge">Catering & Eventos</div>
+      <h1>El Paraíso</h1>
+      <p>Plataforma de agendamiento de eventos sociales, corporativos y servicios de catering gourmet.</p>
+      <div class="health-bar" id="health-bar">
+        <span>Verificando estado de microservicios...</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container grid-layout">
+    <!-- Caso de Uso 1: Agendar Evento / Catering (orquesta los 3 microservicios) -->
+    <section class="card highlight">
+      <h2>1. Agendar Evento o Catering</h2>
+      <p class="subtitle">Orquesta <code>reservas-service</code> → <code>clientes-service</code> + <code>catalogo-service</code></p>
+      <form id="form-reserva">
+        <label>
+          Cliente
+          <select id="reserva-cliente" required></select>
+        </label>
+        <label>
+          Paquete de Catering / Evento
+          <select id="reserva-paquete" required></select>
+        </label>
+        <div class="row">
+          <label>
+            Fecha del Evento
+            <input type="date" id="reserva-fecha" required />
+          </label>
+          <label>
+            N° de Invitados
+            <input type="number" id="reserva-invitados" min="1" value="50" required />
+          </label>
+        </div>
+        <label>
+          Dirección / Local del Evento
+          <input type="text" id="reserva-direccion" placeholder="Ej. Av. Los Jardines 450, Lima" required />
+        </label>
+        <label>
+          Notas adicionales
+          <input type="text" id="reserva-notas" placeholder="Ej. Menú vegetariano para 5 personas" />
+        </label>
+        <button type="submit" class="btn-primary">Agendar Reserva</button>
+      </form>
+      <div id="reserva-msg" class="msg"></div>
+    </section>
+
+    <!-- Caso de Uso 2: Registrar Cliente -->
+    <section class="card">
+      <h2>2. Registrar Cliente</h2>
+      <p class="subtitle">Microservicio: <code>clientes-service</code></p>
+      <form id="form-cliente">
+        <label>
+          Nombre Completo
+          <input type="text" id="cliente-nombre" placeholder="Ej. Ana Lucía Torres" required />
+        </label>
+        <label>
+          Correo Electrónico
+          <input type="email" id="cliente-email" placeholder="ana.torres@empresa.com" required />
+        </label>
+        <div class="row">
+          <label>
+            Teléfono
+            <input type="text" id="cliente-telefono" placeholder="999888777" required />
+          </label>
+          <label>
+            Empresa / Familia
+            <input type="text" id="cliente-empresa" placeholder="Opcional" />
+          </label>
+        </div>
+        <button type="submit" class="btn-secondary">Registrar Cliente</button>
+      </form>
+      <div id="cliente-msg" class="msg"></div>
+    </section>
+
+    <!-- Caso de Uso 3: Catálogo de Paquetes -->
+    <section class="card">
+      <h2>3. Catálogo de Catering y Eventos</h2>
+      <p class="subtitle">Microservicio: <code>catalogo-service</code></p>
+      <div id="lista-paquetes" class="list-container"></div>
+      <details class="add-box">
+        <summary>+ Agregar nuevo paquete</summary>
+        <form id="form-paquete">
+          <label>Nombre del paquete <input type="text" id="paq-nombre" required /></label>
+          <div class="row">
+            <label>
+              Categoría
+              <select id="paq-categoria">
+                <option value="Catering">Catering</option>
+                <option value="Evento">Evento</option>
+              </select>
+            </label>
+            <label>Precio / persona (S/) <input type="number" step="0.01" id="paq-precio" required /></label>
+          </div>
+          <div class="row">
+            <label>Mín. invitados <input type="number" id="paq-min" value="20" required /></label>
+            <label>Máx. invitados <input type="number" id="paq-max" value="200" required /></label>
+          </div>
+          <label>Descripción <input type="text" id="paq-desc" /></label>
+          <button type="submit" class="btn-secondary">Crear Paquete</button>
+        </form>
+      </details>
+    </section>
+
+    <!-- Caso de Uso 4: Gestión de Reservas Agendadas -->
+    <section class="card full-width">
+      <div class="card-header">
+        <div>
+          <h2>4. Reservas Agendadas</h2>
+          <p class="subtitle">Confirma o cancela reservas en tiempo real</p>
+        </div>
+        <button id="btn-refrescar" class="btn-outline" type="button">Actualizar</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Cliente</th>
+              <th>Paquete</th>
+              <th>Categoría</th>
+              <th>Fecha</th>
+              <th>Invitados</th>
+              <th>Total (S/)</th>
+              <th>Estado</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="tabla-reservas"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>El Paraíso — Arquitectura Cloud en AWS (EKS + RDS + CloudFront + Terraform) · Práctica Final AP10</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

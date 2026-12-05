@@ -1,0 +1,14 @@
+{
+  "name": "clientes-service",
+  "version": "1.0.0",
+  "description": "Microservicio de gestión de clientes para El Paraíso Catering & Eventos",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2",
+    "pg": "^8.12.0"
+  }
+}

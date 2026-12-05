@@ -1,0 +1,7 @@
+aws_region  = "us-east-1"
+alumno      = "apellido-nombre"
+alert_email = "tu-correo@vallegrande.edu.pe"
+github_repo = "tu-usuario/oas-final-apellido"
+# Dejar vacío en el primer apply; completar luego de crear el Ingress ALB
+alb_dns_name   = ""
+alb_arn_suffix = ""
